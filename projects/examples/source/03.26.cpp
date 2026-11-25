@@ -31,9 +31,9 @@ void test(Entity const &&) { std::print("test (4)\n"); } // не очень им
 
 int main()
 {
-	Entity       entity_1;
+    Entity       entity_1;
 
-	Entity const entity_2;
+    Entity const entity_2;
 
 //  ---------------------------------
 
@@ -46,7 +46,7 @@ int main()
 	test(std::move(entity_1)); // станет xvalue, move ничего не перемещает
 	// внутри просто явное приведение типов статик каст
 
-//	test(std::move(entity_2)); // bad
+//  test(std::move(entity_2)); // bad
 
 //  ---------------------------------
 

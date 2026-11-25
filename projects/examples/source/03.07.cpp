@@ -6,7 +6,9 @@
 
 // content : Class Relations
 //
-// content : Composition, Aggregation and Association
+// content : Composition and Aggregation
+//
+// content : Association
 //
 // content : Forward Declarations
 //
@@ -20,6 +22,7 @@
 
 #include <cassert>
 #include <iostream>
+#include <print>
 
 /////////////////////////////////////////////////////
 
@@ -27,7 +30,7 @@ class Entity
 {
 public :
 
-	Entity(int x) : m_x(x) {}
+    Entity(int x) : m_x(x) {}
 
 //  ----------------------------------
 
@@ -44,7 +47,7 @@ public :
 
 private :
 
-	int m_x = 0;
+    int m_x = 0;
 };
 
 /////////////////////////////////////////////////////
@@ -62,29 +65,35 @@ struct Server { Client * client = nullptr; };
 
 int main()
 {
-	Entity entity_1(1);
+    Entity entity_1(1);
 
-	Entity entity_2(2);
+    Entity entity_2(2);
 
-//  -------------------------
+//  ---------------------------
 
-	assert(Entity::s_x == 1);
+    assert(Entity::s_x == 1);
 
-//  -------------------------
+//  ---------------------------
 
-	Client client;
+    Client client;
 
-	Server server;
+    Server server;
 
-//  -------------------------
+//  ---------------------------
 
-	server.client = &client;
+    server.initialize(&client);
 
-	client.server = &server;
+    client.initialize(&server);
 
-//  -------------------------
+//  ---------------------------
 
-	Entity(1).test();
+    client.test_v2();
+
+    server.test_v2();
+
+//  ---------------------------
+
+    Entity(1).test();
 }
 
 /////////////////////////////////////////////////////

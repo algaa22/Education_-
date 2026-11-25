@@ -27,24 +27,24 @@ auto find(std::vector < int > const & vector, int x)
 	{
 		auto left = 0uz, right = size - 1, middle = 0uz;  // лучше right=size тк end указывает на фиктивный след элемент
 
-		while (left < right)
-		{
-			middle = std::midpoint(left, right);
+        while (left < right)
+        {
+            middle = std::midpoint(left, right);
 
-			vector[middle] < x ? left = middle + 1 : right = middle;
-		}
+            vector[middle] < x ? left = middle + 1 : right = middle;
+        }
 
-		return vector[left] == x;
-	}
+        return vector[left] == x;
+    }
 
-	return false;
+    return false;
 }
 
 ///////////////////////////////////////////////////////////////////////
 
 int main()
 {
-	assert(find({ 1, 2, 3, 4, 5 }, 1));
+    assert(find({ 1, 2, 3, 4, 5 }, 1));
 }
 
 ///////////////////////////////////////////////////////////////////////

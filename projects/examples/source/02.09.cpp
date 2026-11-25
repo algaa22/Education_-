@@ -25,11 +25,11 @@ int main()
 {
 //	[[maybe_unused]] auto x1; // error, нет инициализатора
 
-//	[[maybe_unused]] auto x2{}; // error
+//  [[maybe_unused]] auto x2{}; // error
 
     [[maybe_unused]] auto x3(3); //auto - местозаменитель типа
 
-	[[maybe_unused]] auto x4 = 4;
+    [[maybe_unused]] auto x4 = 4;
 
     [[maybe_unused]] auto x5 { 5 };
 

@@ -58,10 +58,10 @@ public :
 	{
 		std::print("Vector:: Vector (2)\n");
 
-		m_array = m_size ? new int[m_size]{} : nullptr;
+        m_array = m_size ? new int[m_size]{} : nullptr;
 
-		std::ranges::copy(list, m_array);
-	}
+        std::ranges::copy(list, m_array);
+    }
 
 //  --------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ public :
 	{
 		std::print("Vector:: Vector (3)\n");
 
-		m_array = m_size ? new int[m_size]{} : nullptr;
+        m_array = m_size ? new int[m_size]{} : nullptr;
 
 		std::ranges::copy(other.m_array, other.m_array + other.m_size, m_array); // ranges copy - deep copy - копируется не только указатель, но и сами данные
 	}
@@ -88,8 +88,8 @@ public :
 //  --------------------------------------------------------------------------------
 
    ~Vector()
-	{
-		std::print("Vector::~Vector\n");
+    {
+        std::print("Vector::~Vector\n");
 
 		delete[] m_array; //деструктор по умолчанию удалил бы указатель а не память под ним
 	}
@@ -101,23 +101,23 @@ public :
 //	{
 //		std::print("Vector::operator= (1)\n");
 //
-//		if (this != &other)
-//		{
-//			delete[] m_array;
+//      if (this != &other)
+//      {
+//          delete[] m_array;
 //
-//			m_array = (m_size = other.m_size) ? new int[m_size]{} : nullptr;
+//          m_array = (m_size = other.m_size) ? new int[m_size]{} : nullptr;
 //
-//			std::ranges::copy(other.m_array, other.m_array + other.m_size, m_array);
-//		}
+//          std::ranges::copy(other.m_array, other.m_array + other.m_size, m_array);
+//      }
 //
-//		return *this;
-//	}
+//      return *this;
+//  }
 
 //  --------------------------------------------------------------------------------
 
-//	auto & operator=(Vector const & other) // bad
-//	{
-//		std::print("Vector::operator= (2)\n");
+//  auto & operator=(Vector const & other) // bad
+//  {
+//      std::print("Vector::operator= (2)\n");
 //
 //		if (this != &other) // если мало ситуаций самоприсваивания - то избыточно
 //		{
@@ -125,31 +125,31 @@ public :
 //
 //			std::ranges::copy(other.m_array, other.m_array + other.m_size, array); // дублирование кода из конструктора
 //
-//			delete[] std::exchange(m_array, array);
+//          delete[] std::exchange(m_array, array);
 //
-//			m_size = other.m_size;
-//		}
+//          m_size = other.m_size;
+//      }
 //
-//		return *this;
-//	}
+//      return *this;
+//  }
 
 //  --------------------------------------------------------------------------------
 
-//	auto & operator=(Vector && other) // bad
-//	{
-//		std::print("Vector::operator= (3)\n");
+//  auto & operator=(Vector && other) // bad
+//  {
+//      std::print("Vector::operator= (3)\n");
 //
-//		if (this != &other)
-//		{
-//			delete[] m_array;
+//      if (this != &other)
+//      {
+//          delete[] m_array;
 //
 //			m_array = std::exchange(other.m_array, nullptr); // снова дублирование кода
 //
-//			m_size  = std::exchange(other.m_size,  0      );
-//		}
+//          m_size  = std::exchange(other.m_size,  0      );
+//      }
 //
-//		return *this;
-//	}
+//      return *this;
+//  }
 
 //  --------------------------------------------------------------------------------
 
@@ -159,41 +159,41 @@ public :
 	{
 		std::print("Vector::operator= (4)\n");
 
-		swap(other);
+        swap(other);
 
-		return *this;
-	}
+        return *this;
+    }
 
 //  --------------------------------------------------------------------------------
 
-	void swap(Vector & other)
-	{
-		std::swap(m_array, other.m_array);
+    void swap(Vector & other)
+    {
+        std::swap(m_array, other.m_array);
 
-		std::swap(m_size,  other.m_size );
-	}
+        std::swap(m_size,  other.m_size );
+    }
 
 private :
 
-	int * m_array = nullptr;
+    int * m_array = nullptr;
 
-	std::size_t m_size = 0;
+    std::size_t m_size = 0;
 };
 
 ////////////////////////////////////////////////////////////////////////////////////
 
 void swap(Vector & lhs, Vector & rhs)
 {
-	lhs.swap(rhs);
+    lhs.swap(rhs);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
 
 int main()
 {
-	Vector vector_1;
+    Vector vector_1;
 
-	Vector vector_2 = { 1, 2, 3, 4, 5 };
+    Vector vector_2 = { 1, 2, 3, 4, 5 };
 
 	Vector vector_3 = vector_2; // копирующий конструктор
 
@@ -201,13 +201,13 @@ int main()
 
 //  --------------------------------------
 
-	vector_3 = vector_2;
+    vector_3 = vector_2;
 
-	vector_4 = std::move(vector_3);
+    vector_4 = std::move(vector_3);
 
 //  --------------------------------------
 
-	swap(vector_1, vector_2);
+    swap(vector_1, vector_2);
 }
 
 ////////////////////////////////////////////////////////////////////////////////////

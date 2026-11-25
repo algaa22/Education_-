@@ -14,7 +14,7 @@ int main()
 {
     auto       x = 1;
 
-	auto const y = 2;
+    auto const y = 2;
 
 //  ----------------------------------------------------
 
@@ -26,11 +26,11 @@ int main()
 
 //  ----------------------------------------------------
 
-	[[maybe_unused]] int const *       z4 = &x;
+    [[maybe_unused]] int const *       z4 = &x;
 
-	[[maybe_unused]] int const *       z5 = &y;
+    [[maybe_unused]] int const *       z5 = &y;
 
-//	[[maybe_unused]] int const *       z6 = &3; // error
+//  [[maybe_unused]] int const *       z6 = &3; // error
 
 //  ----------------------------------------------------
 
@@ -39,7 +39,7 @@ int main()
 // есть возможность указателя на указателя
 	[[maybe_unused]] int const * const z8 = &y;
 
-//	[[maybe_unused]] int const * const z9 = &3; // error
+//  [[maybe_unused]] int const * const z9 = &3; // error
 }
 
 ////////////////////////////////////////////////////////

@@ -6,8 +6,6 @@
 
 // content : Type Traits is_function
 //
-// content : Base Class std::integral_constant
-//
 // content : Type Traits std::is_const and std::is_reference
 
 /////////////////////////////////////////////////////////////////////////////////
@@ -18,7 +16,7 @@
 
 template
 <
-	typename T
+    typename T
 >
 class is_function : public std::integral_constant
 <
@@ -36,13 +34,13 @@ int main()
 {
     static_assert(     is_function_v < int(int) > == 1);
 
-	static_assert(     is_function_v < int      > == 0);
+    static_assert(     is_function_v < int      > == 0);
 
 //  ----------------------------------------------------
 
-	static_assert(std::is_function_v < int(int) > == 1);
+    static_assert(std::is_function_v < int(int) > == 1);
 
-	static_assert(std::is_function_v < int      > == 0);
+    static_assert(std::is_function_v < int      > == 0);
 }
 
 /////////////////////////////////////////////////////////////////////////////////

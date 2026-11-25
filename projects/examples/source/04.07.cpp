@@ -30,7 +30,7 @@ class Stack_v1 // support : https://cppinsights.io
 {
 private :
 
-	C m_container;
+    C m_container;
 };
 
 /////////////////////////////////////////////////////////////////////////
@@ -44,31 +44,31 @@ class Stack_v2 // support : https://cppinsights.io
 {
 private :
 
-	C < T > m_container;
+    C < T > m_container;
 };
 
 /////////////////////////////////////////////////////////////////////////
 
 template
 <
-	template < typename U > typename C1,
+    template < typename U > typename C1,
 
-	template < typename U > typename C2,
+    template < typename U > typename C2,
 
-	typename T
+    typename T
 >
 auto copy(C1 < T > const & container) // support : https://cppinsights.io
 {
-	return C2(std::begin(container), std::end(container));
+    return C2(std::begin(container), std::end(container));
 }
 
 /////////////////////////////////////////////////////////////////////////
 
 int main()
 {
-	Stack_v1 < int, std::deque < int > > stack_v1;
+    Stack_v1 < int, std::deque < int > > stack_v1;
 
-	Stack_v2 < int, std::deque         > stack_v2;
+    Stack_v2 < int, std::deque         > stack_v2;
 
 //  -------------------------------------------------------
 
@@ -76,7 +76,7 @@ int main()
 
 //  -------------------------------------------------------
 
-	auto deque = copy < std::vector, std::deque > (vector);
+    auto deque = copy < std::vector, std::deque > (vector);
 }
 
 /////////////////////////////////////////////////////////////////////////

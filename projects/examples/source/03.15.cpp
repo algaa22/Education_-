@@ -10,6 +10,8 @@
 //
 // content : Slicing Objects
 //
+// content : Liskov Substitution Principle
+//
 // content : Dynamic Polymorphism
 //
 // content : Virtual Functions
@@ -42,10 +44,10 @@ public :
 
 //  ------------------------------------
 
-	virtual ~Entity()
-	{
-		std::print("Entity::~Entity\n");
-	}
+    virtual ~Entity()
+    {
+        std::print("Entity::~Entity\n");
+    }
 
 //  ------------------------------------
 
@@ -62,9 +64,9 @@ class Client : public Entity
 public :
 
    ~Client() override
-	{
-		std::print("Client::~Client\n");
-	}
+    {
+        std::print("Client::~Client\n");
+    }
 
 //  ------------------------------------
 
@@ -80,7 +82,7 @@ public :
 //final - нельзя наследоваться
 class Server final : public Entity
 {
-public:
+public :
 
    ~Server() override //деструтор
 	{
@@ -108,7 +110,7 @@ int main()
 	//указатель на наследника неявно превращается в указатель на базу
 	// должна быть либо ссылка, либо указатель
 
-	[[maybe_unused]] Entity * entity_2 = new Server;
+    [[maybe_unused]] Entity * entity_2 = new Server;
 
 //	[[maybe_unused]] Entity * entity_3 = new Router; // error - тк приватное наследование
 
@@ -120,7 +122,7 @@ int main()
 
     entities.push_back(entity_1);
 
-	entities.push_back(entity_2);
+    entities.push_back(entity_2);
 
 //  ---------------------------------------------------------
 

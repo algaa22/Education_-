@@ -32,17 +32,17 @@ public :
     // чистой виртульной функции нельзя давать определение тут
 //  -----------------------------------------
 
-//	virtual void test_v2() const = 0 // error
-//	{
-//		std::print("Entity::test_v2\n");
-//	}
+//  virtual void test_v2() const = 0 // error
+//  {
+//      std::print("Entity::test_v2\n");
+//  }
 };
 
 /////////////////////////////////////////////////
 
 void Entity::test_v1() const // определили - например чтобы не дублировать кучу раз код
 {
-	std::print("Entity::test_v1\n");
+    std::print("Entity::test_v1\n");
 }
 
 /////////////////////////////////////////////////
@@ -52,11 +52,11 @@ class Client : public Entity
 public :
 
     void test_v1() const override
-	{
-		std::print("Client::test_v1\n");
+    {
+        std::print("Client::test_v1\n");
 
-		Entity::test_v1();
-	}
+        Entity::test_v1();
+    }
 };
 
 /////////////////////////////////////////////////
@@ -66,11 +66,11 @@ class Server : public Entity
 public :
 
     void test_v1() const override
-	{
-		std::print("Server::test_v1\n");
+    {
+        std::print("Server::test_v1\n");
 
-		Entity::test_v1();
-	}
+        Entity::test_v1();
+    }
 };
 
 /////////////////////////////////////////////////

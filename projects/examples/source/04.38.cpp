@@ -20,9 +20,9 @@
 template < typename R > concept range = requires (R range)
 // проверка корректны ли выражения - скомпилируется ли
 {
-	std::begin(range);
+    std::begin(range);
 
-	std::end  (range);
+    std::end  (range);
 };
 
 /////////////////////////////////////////////////////////////////////////////

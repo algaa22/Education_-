@@ -43,7 +43,7 @@ public :
 
 //  -------------------------
 
-//	void set_v1(int x) // bad
+//  void set_v1(int x) // bad
 //  {
 //      m_x = x;
 //  }
@@ -78,7 +78,7 @@ void Entity::test() const //снаружи определение
 
 int main()
 {
-	Entity       entity_1(1);
+    Entity       entity_1(1);
 
     Entity const entity_2(2);
 
@@ -90,7 +90,7 @@ int main()
 
 //  ----------------------------
 
-	entity_1.set_v2(2);
+    entity_1.set_v2(2);
 
 //  entity_2.set_v2(3); // error - у константного объекта вызвать не конст нельзя
 

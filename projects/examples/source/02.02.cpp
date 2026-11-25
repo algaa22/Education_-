@@ -14,6 +14,8 @@
 //
 // content : Escape Sequences
 //
+// content : Implementation-Defined Behavior
+//
 // content : Type Trait std::is_signed
 //
 // content : Runtime Assertions
@@ -38,7 +40,7 @@
 
 int main()
 {
-	[[maybe_unused]] char x = 'a', y = '\0', z = '\n';
+    [[maybe_unused]] char x = 'a', y = '\0', z = '\n';
 
 //  -----------------------------------------------------
 
@@ -53,7 +55,7 @@ int main()
 
 	assert(std::numeric_limits < char > ::max() == +127);//максимум относительно всего класса
 
-	assert(std::numeric_limits < char > ::min() == -128);
+    assert(std::numeric_limits < char > ::min() == -128);
 }
 
 ///////////////////////////////////////////////////////////////////////

@@ -18,13 +18,17 @@
 #
 # sudo apt install gdb valgrind kcachegrind
 #
-# sudo apt install coreutils linux-tools-common linux-tools-$(uname --machine)
+# sudo apt install coreutils linux-tools-common linux-tools-$(uname -r)
 #
 # sudo apt install util-linux procps locales htop
 #
 # sudo apt install pciutils iputils-ping traceroute iproute2 gawk nmap curl lsof tcpdump telnet
 #
-# sudo apt install python3 python3-dev python3-matplotlib libicu-dev libtbb-devs
+# sudo apt install python3 python3-matplotlib
+#
+# sudo apt install python3-dev libicu-dev nlohmann-json3-dev libtbb-dev libssl-dev
+#
+# sudo apt install ca-certificates
 
 #################################################################################################
 
@@ -40,7 +44,7 @@
 #
 # sudo apt install autotools-dev build-essential libboost-all-dev libbz2-dev
 #
-# sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 100
+# sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-16 116
 #
 # ./bootstrap.sh
 #
@@ -60,7 +64,7 @@
 #
 # mkdir -p output && cd "$_"
 #
-# cmake .. && cmake --build . --config Release
+# cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -72,7 +76,7 @@
 #
 # mkdir -p output && cd "$_"
 #
-# cmake .. && cmake --build . --config Release
+# cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -86,19 +90,7 @@
 #
 # cmake -DBENCHMARK_DOWNLOAD_DEPENDENCIES=on -DCMAKE_BUILD_TYPE=Release ..
 #
-# cmake --build . --config Release
-#
-# sudo cmake --install .
-
-#################################################################################################
-
-# git clone https://github.com/nlohmann/json
-#
-# cd json
-#
-# mkdir -p output && cd "$_"
-#
-# cmake .. && cmake --build . --config Release
+# cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -110,7 +102,7 @@
 #
 # mkdir -p output && cd "$_"
 #
-# cmake .. && cmake --build . --config Release
+# cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -124,9 +116,11 @@
 #
 # sudo apt-get install zlib1g-dev
 #
-# cmake .. -DZIPPER_SHARED_LIB=ON -DZIPPER_BUILD_DEMOS=ON -DZIPPER_BUILD_TESTS=ON
+# cmake -DZIPPER_SHARED_LIB=ON -DZIPPER_BUILD_DEMOS=ON -DZIPPER_BUILD_TESTS=ON \
 #
-# cmake --build . --config Release
+#       -DCMAKE_BUILD_TYPE=Release ..
+#
+# cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -144,7 +138,7 @@
 #
 # mkdir -p output && cd "$_"
 #
-# cmake .. && cmake --build . --config Release
+# cmake -DCMAKE_BUILD_TYPE=Release .. && cmake --build . -j$(nproc)
 #
 # sudo cmake --install .
 
@@ -154,9 +148,9 @@
 #
 # cd botan
 #
-# ./configure.py
+# ./configure.py --without-include-namespace
 #
-# sudo make install
+# sudo make -j$(nproc) install
 
 #################################################################################################
 
@@ -168,7 +162,7 @@ cd projects/library_v1
 
 mkdir -p output && cd "$_"
 
-cmake .. && cmake --build .
+cmake .. && cmake --build . -j$(nproc)
 
 cp libstatic.a ../../../libraries && cd ../../../
 
@@ -178,7 +172,7 @@ cd projects/library_v2
 
 mkdir -p output && cd "$_"
 
-cmake .. && cmake --build .
+cmake .. && cmake --build . -j$(nproc)
 
 cp libshared.so ../../../libraries && cd ../../../
 
@@ -188,7 +182,7 @@ cd projects/examples
 
 mkdir -p output && cd "$_"
 
-cmake .. && cmake --build .
+cmake .. && cmake --build . -j$(nproc)
 
 #################################################################################################
 
@@ -220,17 +214,17 @@ g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 ../source/06.08.cpp
 
 #################################################################################################
 
-files="../source/06.16.cpp 06.13.o 06.14.o 06.15.o"
+files="../source/06.15.cpp std.o 06.12.o 06.13.o 06.14.o"
 
-g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules-ts -xc++-system-header print
+g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules -fsearch-include-path bits/std.cc
 
-g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules-ts ../source/06.15.cxx
+g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules ../source/06.14.cxx
 
-g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules-ts ../source/06.13.cxx
+g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules ../source/06.12.cxx
 
-g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules-ts ../source/06.14.cxx
+g++ -c -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules ../source/06.13.cxx
 
-g++    -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules-ts $files -o 06.16
+g++    -std=c++23 -Wall -Wextra -Wpedantic -O0 -fmodules $files -o 06.15
 
 #################################################################################################
 

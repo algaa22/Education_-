@@ -12,6 +12,8 @@
 //
 // content : Unix Epoch
 //
+// content : Monotonic Clocks
+//
 // content : Clock std::chrono::steady_clock
 
 //////////////////////////////////////////////////////
@@ -38,7 +40,7 @@ int main()
 
     assert(ratio.num == 1);
 
-	assert(ratio.den == 1'000'000'000);
+    assert(ratio.den == 1'000'000'000);
 
 //  --------------------------------------------------
 

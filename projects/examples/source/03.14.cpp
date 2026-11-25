@@ -22,11 +22,11 @@ class Entity_v3 { public : char x = '\0'; [[no_unique_address]] Entity_v1 entity
 // 1 байт и на x и на entity_v1 благодаря атрибуту
 ///////////////////////////////////////////////////////////////////////////////////////
 
-class Client_v1 : public 		 Entity_v1 {};
+class Client_v1 : public         Entity_v1 {};
 
 class Client_v2 : public virtual Entity_v1 {};
 
-class Server_v1 : public 		 Entity_v1 {};
+class Server_v1 : public         Entity_v1 {};
 
 class Server_v2 : public virtual Entity_v1 {};
 
@@ -44,9 +44,9 @@ int main()
 	// пустой, новесит 1 байт
 //  --------------------------------------
 
-	static_assert(sizeof(Entity_v2) == 2);
+    static_assert(sizeof(Entity_v2) == 2);
 
-	static_assert(sizeof(Entity_v3) == 1);
+    static_assert(sizeof(Entity_v3) == 1);
 
 //  --------------------------------------
 

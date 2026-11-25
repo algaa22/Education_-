@@ -49,7 +49,7 @@ int main()
 	// range - концепт, правила (если есть begin end, то можно сортировать)
 //  ----------------------------------------------------
 
-	assert(std::ranges::is_sorted(vector, std::less()));
+    assert(std::ranges::is_sorted(vector, std::less()));
 }
 
 ////////////////////////////////////////////////////////

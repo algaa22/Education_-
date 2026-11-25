@@ -7,6 +7,8 @@
 // content : Operators . and ->
 //
 // content : Pointers to Data Members
+//
+// content : Spatial and Temporal Locality
 
 //////////////////////////////////////////////////////////////////////
 
@@ -20,7 +22,7 @@
 
 struct Entity
 {
-	int x = 0, y = 0;
+    int x = 0, y = 0;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -31,18 +33,18 @@ int main()
 
 //  ------------------------------------------------------------------
 
-	assert(entity_1.x == 1 && (*entity_2).x == entity_2->x);
+    assert(entity_1.x == 1 && (*entity_2).x == entity_2->x);
 
 	assert(entity_1.y == 1 && (*entity_2).y == entity_2->y); //стрелочка - тоже разыменование и взятие поля
 
 //  ------------------------------------------------------------------
 
-	assert
-	(
-		static_cast < void * > (&entity_1  ) ==
+    assert
+    (
+        static_cast < void * > (&entity_1  ) ==
 
-		static_cast < void * > (&entity_1.x)
-	);
+        static_cast < void * > (&entity_1.x)
+    );
 
 //  ------------------------------------------------------------------
 
@@ -54,8 +56,8 @@ int main()
 	{
 		entities[i].x = i + 1;
 
-		entities[i].y = i + 1;
-	}
+        entities[i].y = i + 1;
+    }
 
 //  ------------------------------------------------------------------
 
