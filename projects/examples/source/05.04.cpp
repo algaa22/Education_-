@@ -7,12 +7,12 @@
 // content : Pattern Adapter
 
 /////////////////////////////////////////////////////
-
+// паттерн адаптер - прослойка которая приведет к нужному интерфейсу
 #include <print>
 
 /////////////////////////////////////////////////////
 
-class Client
+class Client // чужой класс который нужно будет подключить
 {
 public :
 
@@ -24,7 +24,7 @@ public :
 
 /////////////////////////////////////////////////////
 
-class Entity
+class Entity // интерфейс
 {
 public :
 
@@ -37,7 +37,7 @@ public :
 
 /////////////////////////////////////////////////////
 
-class Server : public Entity
+class Server : public Entity // реализация интерфейса
 {
 public :
 
@@ -69,7 +69,7 @@ private :
 
 /////////////////////////////////////////////////////
 
-class Adapter_v2 : public Entity, private Client
+class Adapter_v2 : public Entity, private Client // адаптер для композиции
 {
 public :
 

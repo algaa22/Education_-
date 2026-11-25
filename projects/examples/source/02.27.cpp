@@ -18,11 +18,11 @@ int main()
 
 //  ----------------------------------------------------
 
-	[[maybe_unused]] int       * const z1 = &x;
+	[[maybe_unused]] int       * const z1 = &x; //z1 строго на x указывает
 
-//	[[maybe_unused]] int       * const z2 = &y; // error
+//	[[maybe_unused]] int       * const z2 = &y; // error - y const,
 
-//	[[maybe_unused]] int       * const z3 = &3; // error
+//	[[maybe_unused]] int       * const z3 = &3; // error - не можем взять адрес литерала, нельзя идентифицировать память
 
 //  ----------------------------------------------------
 
@@ -35,7 +35,8 @@ int main()
 //  ----------------------------------------------------
 
 	[[maybe_unused]] int const * const z7 = &x;
-
+// константный указатель на константные данные
+// есть возможность указателя на указателя
 	[[maybe_unused]] int const * const z8 = &y;
 
 //	[[maybe_unused]] int const * const z9 = &3; // error

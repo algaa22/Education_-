@@ -4,7 +4,7 @@
 
 //////////////////////////////////////////////////////////////////////////
 
-// content : Calling Conventions
+// content : Calling Conventions - соглашение о вызове функций
 //
 // content : Attributes [[cdecl]], [[stdcall]] and [[fastcall]]
 //
@@ -24,11 +24,11 @@
 
 //////////////////////////////////////////////////////////////////////////
 
-__attribute__((cdecl   )) auto test_v1(int x, int y) { return x + y; }
+__attribute__((cdecl   )) auto test_v1(int x, int y) { return x + y; } // характерно для компиляторов c, аргументы передаются через стек, вызывающий отвечает за очистку
 
-__attribute__((stdcall )) auto test_v2(int x, int y) { return x + y; }
+__attribute__((stdcall )) auto test_v2(int x, int y) { return x + y; } // стандарт винды, аргументы через стек, стек чистит вызываемая
 
-__attribute__((fastcall)) auto test_v3(int x, int y) { return x + y; }
+__attribute__((fastcall)) auto test_v3(int x, int y) { return x + y; } //первые неск аргументов через регистры, чистит вызываемая
 
 //////////////////////////////////////////////////////////////////////////
 
@@ -39,6 +39,7 @@ int main()
     assert(test_v2(1, 2) == 3); // support : https://compiler-explorer.com
 
     assert(test_v3(1, 2) == 3); // support : https://compiler-explorer.com
+    //при добавлении 3 аргумента - он пойдет в стек
 }
 
 //////////////////////////////////////////////////////////////////////////

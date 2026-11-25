@@ -42,15 +42,16 @@ int main()
 
 //  -----------------------------------------------------
 
-	static_assert(sizeof(char) == 1);
+	static_assert(sizeof(char) == 1); //гарантировано стандратом
+	//из 1 байта на аски только половина
 
 //  -----------------------------------------------------
 
-	static_assert(std::is_signed_v < char > );
+	static_assert(std::is_signed_v < char > );//проверяет свойство типа - является ли char знаковым(значение от -128 до 127), true/false
 
 //  -----------------------------------------------------
 
-	assert(std::numeric_limits < char > ::max() == +127);
+	assert(std::numeric_limits < char > ::max() == +127);//максимум относительно всего класса
 
 	assert(std::numeric_limits < char > ::min() == -128);
 }

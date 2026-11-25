@@ -11,8 +11,8 @@
 #include <cassert>
 
 //////////////////////////////////////////////////////////
-
-template < typename D > class Controller
+// прием подсчета экзмепляров
+template < typename D > class Controller // примесь счетчик
 {
 public :
 
@@ -23,13 +23,13 @@ public :
 
 protected :
 
-	Controller(                         ) { ++s_counter; }
+	Controller(                         ) { ++s_counter; } // создание
 
-	Controller(Controller < D > const & ) { ++s_counter; }
+	Controller(Controller < D > const & ) { ++s_counter; } // копирование
 
-	Controller(Controller < D >       &&) { ++s_counter; }
+	Controller(Controller < D >       &&) { ++s_counter; } // перемещение
 
-   ~Controller(                         ) { --s_counter; }
+   ~Controller(                         ) { --s_counter; } // уничтожение
 
 private :
 

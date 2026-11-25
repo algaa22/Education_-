@@ -25,7 +25,7 @@ auto find(std::vector < int > const & vector, int x)
 {
 	if (auto size = std::size(vector); size > 0)
 	{
-		auto left = 0uz, right = size - 1, middle = 0uz;
+		auto left = 0uz, right = size - 1, middle = 0uz;  // лучше right=size тк end указывает на фиктивный след элемент
 
 		while (left < right)
 		{

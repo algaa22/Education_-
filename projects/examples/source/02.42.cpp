@@ -4,7 +4,7 @@
 
 //////////////////////////////////////////////////////////////////////////
 
-// content : Inline Functions
+// content : Inline  - встраивание функций
 //
 // content : Function Specifier inline
 //
@@ -20,21 +20,21 @@
 
 //////////////////////////////////////////////////////////////////////////
 
-inline auto test_v1(int x, int y)
+inline auto test_v1(int x, int y) //подсказка компилятору, что это кандидат на встраивание
 {
 	return x + y;
 }
 
 //////////////////////////////////////////////////////////////////////////
 
-__attribute__((always_inline)) inline auto test_v2(int x, int y)
+__attribute__((always_inline)) inline auto test_v2(int x, int y) //жесткий приказ для встраивания
 {
 	return x + y;
 }
 
 //////////////////////////////////////////////////////////////////////////
 
-__attribute__((noinline)) auto test_v3(int x, int y)
+__attribute__((noinline)) auto test_v3(int x, int y) //без встраивания
 {
 	return x + y;
 }
@@ -43,7 +43,7 @@ __attribute__((noinline)) auto test_v3(int x, int y)
 
 int main()
 {
-	auto volatile x = 1, y = 2;
+	auto volatile x = 1, y = 2; // чтобы компилятор не оптимизировал ничего связанное с чтением
 
 //  ----------------------------------------------------------------------
 

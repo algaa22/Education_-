@@ -12,9 +12,9 @@
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-auto reduce_v1(auto ... xs) { return (     ... + xs); } // support : https://cppinsights.io
+auto reduce_v1(auto ... xs) { return (     ... + xs); } // support : https://cppinsights.io // просто сложение всех 1+2+3
 
-auto reduce_v2(auto ... xs) { return (xs + ...     ); } // support : https://cppinsights.io
+auto reduce_v2(auto ... xs) { return (xs + ...     ); } // support : https://cppinsights.io // 3+2+1
 
 auto reduce_v3(auto ... xs) { return (0  + ... + xs); } // support : https://cppinsights.io
 

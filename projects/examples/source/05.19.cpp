@@ -11,8 +11,8 @@
 #include <cassert>
 
 /////////////////////////////////////////////////
-
-class Entity
+// паттерн обращенная примесь
+class Entity // исходный класс
 {
 public :
 
@@ -35,47 +35,47 @@ private :
 
 /////////////////////////////////////////////////
 
-template < typename B > class Undoable : public B
+template < typename B > class Undoable : public B // слой отмена
 {
 public :
 
     void set(int x)
     {
-        m_x = B::get();
+        m_x = B::get(); // запомнить старое значение
 
-        B::set(x);
+        B::set(x); // передать изменение вниз
     }
 
 //  -------------------
 
     void undo()
     {
-        B::set(m_x);
+        B::set(m_x); // вернуть старое
     }
 
 private :
 
-    int m_x = 0;
+    int m_x = 0; // память для отмены
 };
 
 /////////////////////////////////////////////////
 
-template < typename B > class Redoable : public B
+template < typename B > class Redoable : public B // слой повтор
 {
 public :
 
     void set(int x)
     {
-        m_x = x;
+        m_x = x; // запомнить новое значение
 
-        B::set(x);
+        B::set(x); // передать вниз
     }
 
 //  ----------------
 
     void redo()
     {
-        B::set(m_x);
+        B::set(m_x); // память для повтора
     }
 
 private :

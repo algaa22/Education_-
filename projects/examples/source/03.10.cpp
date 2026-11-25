@@ -16,7 +16,8 @@
 
 ////////////////////////////////////////////////////////////////////
 
-class Key_v1 { private : friend class Client; Key_v1() = default; };
+class Key_v1 { private : friend class Client; Key_v1() = default; }; // сконструировать смогут только друзья (клиент)
+// = default - просим компилятор сгенерировать нам конструктор по умолчанию
 
 class Key_v2 { private :                      Key_v2() = default; };
 
@@ -43,7 +44,7 @@ public :
 
     static void test()
     {
-        Server::test(Key_v1());
+        Server::test(Key_v1()); // тк клиент друг 1 ключика
 
     //  Server::test(Key_v2()); // error
     }

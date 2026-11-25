@@ -15,14 +15,14 @@
 #include <boost/noncopyable.hpp>
 
 ////////////////////////////////////////////////////////////////////
-
-template < typename D > class Singleton : private boost::noncopyable
+// паттерн одиночка
+template < typename D > class Singleton : private boost::noncopyable // шаблон
 {
 public :
 
-    static auto & get()
+    static auto & get() // точка доступа
     {
-        static D d;
+        static D d; // живет до конца программы
 
 		return d;
     }
@@ -54,7 +54,7 @@ private :
 
 ////////////////////////////////////////////////////////////////////
 
-class Entity_v2
+class Entity_v2 // внешняя обертка
 {
 public :
 

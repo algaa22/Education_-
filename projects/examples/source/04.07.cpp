@@ -24,7 +24,7 @@
 
 template
 <
-	typename T, typename C = std::vector < T >
+	typename T, typename C = std::vector < T > //здесь T может быть разным, что плохо
 >
 class Stack_v1 // support : https://cppinsights.io
 {
@@ -37,7 +37,8 @@ private :
 
 template
 <
-	typename T, template < typename U > typename C = std::vector
+	typename T, template < typename U > typename C = std::vector //здесь не может
+	//шаблонный параметр шаблона
 >
 class Stack_v2 // support : https://cppinsights.io
 {
@@ -71,7 +72,7 @@ int main()
 
 //  -------------------------------------------------------
 
-	std::vector vector = { 1, 2, 3, 4, 5 };
+	std::vector vector = { 1, 2, 3, 4, 5 }; //Argument Deduction
 
 //  -------------------------------------------------------
 

@@ -29,10 +29,11 @@
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
-
+//auto f(T x, U y) -> decltype(x +y)
+//decltype(x + y) f(...) - нельзя тк x и y на этапе компиляции неизвестны
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-auto factorial(int x) -> int
+auto factorial(int x) -> int // формат сначала написать auto может быть удобнее, нагляднее
 {
 	return x > 1 ? x * factorial(x - 1) : 1;
 }
@@ -75,6 +76,7 @@ auto catalan_v2(int x)
 //////////////////////////////////////////////////////////////////////////////////////////////
 
 auto catalan_v3(std::size_t size, std::size_t left = 0, std::size_t right = 0) -> std::size_t
+//подсчет правильных скобочных посдежлвательностей
 {
 	auto counter = 0uz;
 
@@ -89,7 +91,7 @@ auto catalan_v3(std::size_t size, std::size_t left = 0, std::size_t right = 0) -
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////
-
+//заменяем рекурсию на цикл (итерируемый) - тк вызывать каждый раз в 2р больше функций дорого
 auto catalan_v4(std::size_t size, std::size_t left = 0, std::size_t right = 0) -> std::size_t
 {
 	auto counter = 0uz;

@@ -4,7 +4,7 @@
 
 ////////////////////////////////////////////////////////////////////////
 
-// content : RunTime Type Identification (RTTI)
+// content : RunTime Type Identification (RTTI) - dynamic cast
 //
 // content : Operator typeid
 
@@ -37,9 +37,9 @@ int main()
 
 //  --------------------------------------------------------------------
 
-	std::print("main : typeid(      x) = {}\n", typeid(      x).name());
+	std::print("main : typeid(      x) = {}\n", typeid(      x).name()); //int
 
-	std::print("main : typeid(      y) = {}\n", typeid(      y).name());
+	std::print("main : typeid(      y) = {}\n", typeid(      y).name()); //int - игнор ссылки
 
 	std::print("main : typeid( entity) = {}\n", typeid( entity).name());
 

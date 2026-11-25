@@ -85,7 +85,7 @@ int main()
 
     stream_1 >> *entity;
 
-    stream_2 << *entity;
+    stream_2 << *entity; // делегируют работу get put
 
 //  -----------------------------------------
 

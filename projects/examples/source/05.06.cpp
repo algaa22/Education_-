@@ -13,8 +13,8 @@
 #include <vector>
 
 ///////////////////////////////////////////////////////////////////////
-
-class Entity
+// паттерн компоновщик - строит из объектов дерево
+class Entity // общий интерфейс
 {
 public :
 
@@ -27,7 +27,7 @@ public :
 
 ///////////////////////////////////////////////////////////////////////
 
-class Client : public Entity
+class Client : public Entity // листья
 {
 public :
 
@@ -51,7 +51,7 @@ public :
 
 ///////////////////////////////////////////////////////////////////////
 
-class Composite : public Entity
+class Composite : public Entity // составной узел, внутрь можно класть как листья так и другие группы на любую глубину
 {
 public :
 
@@ -65,14 +65,14 @@ public :
 
 //  ------------------------------------
 
-    void add(Entity * entity)
+    void add(Entity * entity) // добавить ребенка
     {
         m_entities.push_back(entity);
     }
 
 //  ------------------------------------
 
-    int test() const override
+    int test() const override // операция над всей группой
     {
         auto x = 0;
 

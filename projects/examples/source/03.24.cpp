@@ -12,13 +12,13 @@ struct Entity {};
 
 ////////////////////////////////////////////////////////////////////////////
 
-auto         make_entity_v1() { return Entity(); }
+auto         make_entity_v1() { return Entity(); } //возвращается rvalue
 
 auto const   make_entity_v2() { return Entity(); }
 
 ////////////////////////////////////////////////////////////////////////////
 
-auto       & make_entity_v3() { static Entity       entity; return entity; }
+auto       & make_entity_v3() { static Entity       entity; return entity; } // возвращается lvalue
 
 auto const & make_entity_v4() { static Entity const entity; return entity; }
 
@@ -46,11 +46,11 @@ int main()
 
 //  -----------------------------------------------------------------------
 
-    [[maybe_unused]] Entity       && entity_09 = make_entity_v1();
+    [[maybe_unused]] Entity       && entity_09 = make_entity_v1(); //неконстантная rvalue ссылка с двойным аперсандом
 
-//  [[maybe_unused]] Entity       && entity_10 = make_entity_v2(); // error
+//  [[maybe_unused]] Entity       && entity_10 = make_entity_v2(); // error тк не конст
 
-//  [[maybe_unused]] Entity       && entity_11 = make_entity_v3(); // error
+//  [[maybe_unused]] Entity       && entity_11 = make_entity_v3(); // error тк lvalue
 
 //  [[maybe_unused]] Entity       && entity_12 = make_entity_v4(); // error
 

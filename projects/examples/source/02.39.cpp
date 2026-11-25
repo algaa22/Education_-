@@ -24,12 +24,15 @@
 
 void test([[maybe_unused]] int x, int * y, int & z)
 {
-	++x, ++(*y), ++z;
+	++x, ++(*y), ++z; // выполняется копирование
+	// ++x - меняется только копия
+	// ++(*y) - меняет сам объект
+	// ++z - меняет сам объект
 }
 
 ////////////////////////////////////////////////////////////////////
 
-void show(int * array, std::size_t size)
+void show(int * array, std::size_t size) //старый c-style стиль
 {
 	std::print("show : array = {{ ");
 
@@ -43,7 +46,7 @@ void show(int * array, std::size_t size)
 
 ////////////////////////////////////////////////////////////////////
 
-void show(std::span < int const > span)
+void show(std::span < int const > span) //представление
 {
 	std::print("show : span = {{ ");
 
@@ -57,7 +60,7 @@ void show(std::span < int const > span)
 
 ////////////////////////////////////////////////////////////////////
 
-void show(std::string const & string)
+void show(std::string const & string) // констанстная ссылка на строку
 {
 	std::print("show : string = {{ ");
 
@@ -111,7 +114,7 @@ int main()
 
 //  -----------------------------------------------
 
-	show(std::span < int const > (array, size));
+	show(std::span < int const > (array, size)); // создаем временную обертку на array и size - в один объект
 
 //  -----------------------------------------------
 
@@ -134,4 +137,5 @@ int main()
 	show(vector);
 }
 
+// [rip] - регистр, смещение относительно текцщей позиции инструкции
 ////////////////////////////////////////////////////////////////////

@@ -21,9 +21,9 @@ template < typename B, typename D > class is_base_of
 {
 private :
 
-	static std::false_type test(...);
+	static std::false_type test(...); // принимает что угодно
 
-	static std:: true_type test(B *);
+	static std:: true_type test(B *); // принимает только то, что приводится к B*
 
 public :
 

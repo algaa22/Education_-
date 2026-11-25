@@ -18,7 +18,7 @@
 
 template < typename T > class Comparable // support : https://cppinsights.io
 {
-public :
+public : // три сравнения
 
     friend auto operator> (T const & lhs, T const & rhs) { return  (rhs < lhs); }
 
@@ -33,7 +33,7 @@ protected :
 
 /////////////////////////////////////////////////////////////////////////////////
 
-template < typename T > class Equivalent
+template < typename T > class Equivalent // равенство
 {
 public :
 
@@ -49,7 +49,7 @@ protected :
 
 /////////////////////////////////////////////////////////////////////////////////
 
-class Entity
+class Entity // класс который их использует
 :
     private Comparable < Entity > ,
 

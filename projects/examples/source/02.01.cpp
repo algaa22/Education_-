@@ -8,7 +8,7 @@
 //
 // content : One Definition Rule (ODR)
 //
-// content : Objects, Variables and Literals
+// content : Objects, Variables and Literals переменная - именнованый объект
 //
 // content : Logical Types and Literals
 //
@@ -30,11 +30,14 @@
 
 int main()
 {
-	[[maybe_unused]] bool x = false, y = true;
+	[[maybe_unused]] bool x = false, y = true; //можно так переменные оформлять в 1 строку
+	//атрибут подавляет warning от компилятора из-за неиспользования
 
 //  ------------------------------------------
 
-	static_assert(sizeof(bool) == 1);
+	static_assert(sizeof(bool) == 1); //с битами напрямую работать нельзя, байт - минимальная ячейка для процессора
+	//sizeof - в байтах
+	//static_assert - ловит на моменте компиляции а не выполнения
 }
 
 //////////////////////////////////////////////

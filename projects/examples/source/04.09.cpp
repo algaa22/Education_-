@@ -31,13 +31,13 @@ void show_v1() // support : https://cppinsights.io
 
 template
 <
-	typename T, typename ... Ts
+	typename T, typename ... Ts //- пакет типов
 >
-void show_v1(T x, Ts ... xs) // support : https://cppinsights.io
+void show_v1(T x, Ts ... xs // пакет параметров функции) // support : https://cppinsights.io
 {
 	std::print("show_v1 : x = {} sizeof...(xs) = {}\n", x, sizeof...(xs));
 
-	show_v1(xs...);
+	show_v1(xs...); //рекурсивынй вызов до остатка - все пройдет через T
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -53,7 +53,7 @@ void show_v2(auto x, auto ... xs) // support : https://cppinsights.io
 {
 	show_v2(x);
 
-	std::print("sizeof...(xs) = {}\n", sizeof...(xs));
+	std::print("sizeof...(xs) = {}\n", sizeof...(xs)); //sizeof - текущий размер пакета
 
 	show_v2(xs...);
 
@@ -65,9 +65,10 @@ void show_v2(auto x, auto ... xs) // support : https://cppinsights.io
 
 //////////////////////////////////////////////////////////////////////////
 
-void transform(auto ... xs) // support : https://cppinsights.io
+void transform(auto ... xs) // support : https://cppinsights.io // аналогичная запись что и до этого
 {
-	show_v1(xs * xs...);
+	show_v1(xs * xs...); // через запятую квадраты элементов xs
+	// многоточие важно тк это раскрытие пакета
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -80,6 +81,7 @@ struct Entity
 //////////////////////////////////////////////////////////////////////////
 
 auto make_entity(auto ... xs) // support : https://cppinsights.io
+//фабрика
 {
 	return new Entity(xs...);
 }

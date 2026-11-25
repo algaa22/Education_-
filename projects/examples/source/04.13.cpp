@@ -20,21 +20,22 @@ struct Entity {};
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-auto         make_entity_v1() { return Entity(); }
+auto         make_entity_v1() { return Entity(); } //rvalue
 
-auto const   make_entity_v2() { return Entity(); }
+auto const   make_entity_v2() { return Entity(); } //const rvalue
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-auto       & make_entity_v3() { static Entity       entity; return entity; }
+auto       & make_entity_v3() { static Entity       entity; return entity; } // lvalue
 
-auto const & make_entity_v4() { static Entity const entity; return entity; }
+auto const & make_entity_v4() { static Entity const entity; return entity; } //const lvalue
 
 ////////////////////////////////////////////////////////////////////////////////////
 
 auto make_typename_v1(auto entity)
 {
 	return boost::typeindex::type_id_with_cvr < decltype(entity) > ().pretty_name();
+	// decltype выдает тип параметра
 }
 
 ////////////////////////////////////////////////////////////////////////////////////

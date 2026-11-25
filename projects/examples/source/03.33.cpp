@@ -6,7 +6,7 @@
 
 // content : Three-Way Comparison
 //
-// content : Operator <=>
+// content : Operator <=> // трехстороннее сравнение
 //
 // content : Ordering std::strong_ordering
 //
@@ -27,7 +27,7 @@ public :
 
 //  --------------------------------------------------
 
-    auto operator<=>(Entity const & other) const
+    auto operator<=>(Entity const & other) const // оператор в классе сравнивает лексикографически - по 1, 2 и тд полям
     {
         auto comparison = m_x <=> other.m_x;
 
@@ -61,7 +61,7 @@ int main()
 
 //  --------------------------------------------------------------------------------
 
-    assert((entity_1 <=> entity_2) <  0);
+    assert((entity_1 <=> entity_2) <  0); // 3 варианта ответа
 
     assert((entity_2 <=> entity_2) == 0);
 
@@ -69,7 +69,7 @@ int main()
 
 //  --------------------------------------------------------------------------------
 
-    assert((entity_1 <   entity_2) == 1); // support : https://compiler-explorer.com
+    assert((entity_1 <   entity_2) == 1); // support : https://compiler-explorer.com -  переписанные через <=> - spaceship
 
     assert((entity_1 >   entity_2) == 0); // support : https://compiler-explorer.com
 

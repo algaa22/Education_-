@@ -16,15 +16,16 @@ template < typename T > void test_v1           (T    ) { std::print("test_v1 (1)
 
 template < typename T > void test_v1           (T *  ) { std::print("test_v1 (2)\n"); }
 
-template <            > void test_v1 < int   > (int *) { std::print("test_v1 (3)\n"); }
+template <            > void test_v1 < int   > (int *) { std::print("test_v1 (3)\n"); } // полная специализация
+// полная специализация - уходят параметры шаблона и заменяются на конкретные типы
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-template < typename T > void test_v2           (T    ) { std::print("test_v2 (1)\n"); }
+template < typename T > void test_v2           (T    ) { std::print("test_v2 (1)\n"); } // базовый шаблон
 
 template <            > void test_v2 < int * > (int *) { std::print("test_v2 (2)\n"); }
 
-template < typename T > void test_v2           (T *  ) { std::print("test_v2 (3)\n"); }
+template < typename T > void test_v2           (T *  ) { std::print("test_v2 (3)\n"); } // базовый шаблон
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
@@ -34,9 +35,9 @@ int main()
 
 //  ------------------
 
-	test_v1(x);
+	test_v1(x); //вызов 3 теста
 
-	test_v2(x);
+	test_v2(x); // вызов 3 теста (тк базовые сначала)
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////

@@ -16,7 +16,7 @@ class Server
 {
 private :
 
-    friend class Attorney;
+    friend class Attorney; // сервер доверяет ему полностью
 
 //  ----------------------------------------------------------
 
@@ -39,7 +39,7 @@ private :
     {
         std::print("Attorney::test_v1\n");
 
-        Server::test_v1();
+        Server::test_v1(); // будет иметь доступ к серверу
     }
 
 //  --------------------------------------

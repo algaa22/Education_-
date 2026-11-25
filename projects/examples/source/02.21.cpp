@@ -20,7 +20,7 @@ int main()
 
 	//  ----------------------------------------------------
 
-		continue; // support : https://compiler-explorer.com
+		continue; // support : https://compiler-explorer.com - в ассемблере nop те нет операции - сразу в след итерацию
 
 	//  ----------------------------------------------------
 

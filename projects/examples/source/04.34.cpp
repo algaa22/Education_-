@@ -9,7 +9,7 @@
 // content : Downcasting Type Conversions
 
 ///////////////////////////////////////////////////////////////////////////////////////
-
+// трейт «является ли класс полиморфным»
 #include <type_traits>
 #include <utility>
 

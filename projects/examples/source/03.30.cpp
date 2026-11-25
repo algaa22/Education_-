@@ -26,11 +26,11 @@ class Noncopyable
 {
 public :
 
-    Noncopyable            (Noncopyable const &) = delete;
+    Noncopyable            (Noncopyable const &) = delete; // копирующий конструктор запрещен
 
 //  ------------------------------------------------------
 
-    Noncopyable & operator=(Noncopyable const &) = delete;
+    Noncopyable & operator=(Noncopyable const &) = delete; // копирующее присваивание запрещено
 
 protected :
 
@@ -39,7 +39,7 @@ protected :
 
 ////////////////////////////////////////////////////////////////////
 
-class Unique_v1 : private Noncopyable {};
+class Unique_v1 : private Noncopyable {}; // блокируем копирование
 
 ////////////////////////////////////////////////////////////////////
 

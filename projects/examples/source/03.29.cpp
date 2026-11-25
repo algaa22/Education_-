@@ -4,7 +4,7 @@
 
 ////////////////////////////////////////////////////////////////////
 
-// content : Copy Elision
+// content : Copy Elision - оптимизация компилятор
 //
 // content : Return Value Optimization (RVO)
 //
@@ -73,7 +73,7 @@ int main()
 
 //  ----------------------------------------------------------
 
-	[[maybe_unused]] auto entity_3 = make_entity_v3(Entity());
+	[[maybe_unused]] auto entity_3 = make_entity_v3(Entity()); // по умолчанию создание перемещающего конструктора
 }
 
 ////////////////////////////////////////////////////////////////////

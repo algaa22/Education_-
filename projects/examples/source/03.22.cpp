@@ -34,11 +34,11 @@ auto equal(double x, double y, double epsilon = 1e-6)
 
 int main()
 {
-	std::any any;
+	std::any any; //внутри any находится void *
 
 //  -----------------------------------------------------------
 
-	if (any = 1; any.type() == typeid(int))
+	if (any = 1; any.type() == typeid(int)) //внутри any в строковом типе хранится тип значения
 	{
 		assert(std::any_cast < int > (any) == 1);
 	}
@@ -51,7 +51,7 @@ int main()
 	}
 
 //  -----------------------------------------------------------
-
+	// s - литеральный оператор, конструирует строку типа std::string а не const char*
 	if (any = "aaaaa"s; any.type() == typeid(std::string))
 	{
 		assert(std::any_cast < std::string > (any) == "aaaaa");

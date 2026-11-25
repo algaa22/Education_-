@@ -37,7 +37,8 @@ class Entity
 {
 public :
 
-// ~Entity() = default; // error
+// ~Entity() = default; // error - тк оболочка удалена не будет
+// virtual ~Entity() = default;  - норм
 
 //  ------------------------------------
 
@@ -48,7 +49,7 @@ public :
 
 //  ------------------------------------
 
-	virtual void test() const
+	virtual void test() const //может быть переопределена в производных классах
 	{
 		std::print("Entity::test\n");
 	}
@@ -68,18 +69,20 @@ public :
 //  ------------------------------------
 
 	void test() const override final
+	//переопределяем
+	// нельзя будет переопределить
 	{
 		std::print("Client::test\n");
 	}
 };
 
 /////////////////////////////////////////////////////////////
-
+//final - нельзя наследоваться
 class Server final : public Entity
 {
 public:
 
-   ~Server() override
+   ~Server() override //деструтор
 	{
 		std::print("Server::~Server\n");
 	}
@@ -101,15 +104,17 @@ int main()
 
 //  ---------------------------------------------------------
 
-	[[maybe_unused]] Entity * entity_1 = new Client;
+	[[maybe_unused]] Entity * entity_1 = new Client; //upcasting
+	//указатель на наследника неявно превращается в указатель на базу
+	// должна быть либо ссылка, либо указатель
 
 	[[maybe_unused]] Entity * entity_2 = new Server;
 
-//	[[maybe_unused]] Entity * entity_3 = new Router; // error
+//	[[maybe_unused]] Entity * entity_3 = new Router; // error - тк приватное наследование
 
 //  ---------------------------------------------------------
 
-	std::vector < Entity * > entities;
+	std::vector < Entity * > entities; //контейнер с указателями
 
 //  ---------------------------------------------------------
 
@@ -119,7 +124,8 @@ int main()
 
 //  ---------------------------------------------------------
 
-    for (auto entity : entities)
+    for (auto entity : entities) //entity - полиморфный объект, выглядят одинаково но ведут себя по разному
+	// динамический полиморфизм
     {
         entity->test();
     }

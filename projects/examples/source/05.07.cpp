@@ -11,8 +11,8 @@
 #include <print>
 
 ////////////////////////////////////////////////////
-
-class Entity
+// паттерн декоратор - добавить новое поведение не меняя класс
+class Entity // общий интерфейс
 {
 public :
 
@@ -59,9 +59,9 @@ public :
 
     void test() const override
     {
-        std::print("Decorator::test : ");
+        std::print("Decorator::test : "); // нвоое поведение
 
-        m_entity.test();
+        m_entity.test(); // исходное поведение
     }
 
 private :

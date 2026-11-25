@@ -24,15 +24,15 @@ class Entity
 {
 private :
 
-	friend void test();
+	friend void test(); //дружба с 1 функцией
 
 //  ---------------------------------
 
-	friend void Client_v1::test();
+	friend void Client_v1::test(); // только этот метод друг
 
 //  ---------------------------------
 
-	friend Client_v2;
+	friend Client_v2; //дружим со всем классом
 
 //  ---------------------------------
 

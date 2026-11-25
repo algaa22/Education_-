@@ -50,7 +50,7 @@ public :
 
 //  ----------------------------------------------------------------------
 
-	friend auto operator+ (Rational lhs, Rational const & rhs)
+	friend auto operator+ (Rational lhs, Rational const & rhs) //дружественная функция
 	{
 		return lhs += rhs;
 	}
@@ -104,9 +104,9 @@ int main()
 
 //  ------------------------------------------------------------
 
-	assert(x + 1 == Rational < int > (2, 1));
+	assert(x + 1 == Rational < int > (2, 1)); // + дружествення -> генерится обычная функция а не шаблон
 
-//	assert(x - 1 == Rational < int > (0, 1)); // error
+//	assert(x - 1 == Rational < int > (0, 1)); // error // неявные преобразования не применяются тк - шаблон
 
 //  ------------------------------------------------------------
 

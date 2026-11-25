@@ -16,9 +16,9 @@
 
 //////////////////////////////////////////////////////////////////////////////////////
 
-template < typename T > void test_v1         (T     ) { std::print("test_v1 (1)\n"); }
+template < typename T > void test_v1         (T     ) { std::print("test_v1 (1)\n"); } // обычная функция победит шаблон
 
-template <            > void test_v1 < int > (int   ) { std::print("test_v1 (2)\n"); }
+template <            > void test_v1 < int > (int   ) { std::print("test_v1 (2)\n"); } //полная специализация
 
                         void test_v1         (int   ) { std::print("test_v1 (3)\n"); }
 

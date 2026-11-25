@@ -45,7 +45,7 @@ public :
 
 	void test_v2() const { std::print("Entity::test_v2\n"); }
 
-protected :
+protected : // в наследниках да, снаружи класса нет
 
     void test_v3() const
 	{
@@ -59,11 +59,13 @@ private :
 
 /////////////////////////////////////////////////////////////
 
-class Client : public Entity
-{
+class Client : public Entity //entity - базовый класс, client - произодный - получает все что есть в entity
+{//клиент наследуется от entity, является разновидностью
+	//public наследование - все что было публичным и протектед в базовом, остается публичным и протектед соответственно
 public :
 
 	Client(int x, int y) : Entity(x), m_y(y)
+	//конструктор entity -> инициализация -> конструктор client
 	{
 		std::print("Client::Client\n");
 	}
@@ -74,14 +76,14 @@ public :
 	{
 		std::print("Client::test_v2\n");
 
-	//	test_v2(); // error
-
+	//	test_v2(); // error - имя наследника находится первым
+		// замещение, затемнение
 		Entity::test_v2();
 	}
 
 //  ----------------------------------------
 
-	using Entity::test_v3;
+	using Entity::test_v3; // изменили спецификатор доступа на публичный
 
 private :
 
@@ -116,7 +118,7 @@ int main()
 
 //  -------------------------------------------------
 
-	client.test_v1();
+	client.test_v1(); // клиент унаследовал функцию (публично)
 
 	client.test_v2();
 

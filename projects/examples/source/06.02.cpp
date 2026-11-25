@@ -32,7 +32,7 @@
 //
 // content : Directive #pragma
 //
-// content : Options -E and -DNDEBUG
+// content : Flag -E and -DNDEBUG
 
 ///////////////////////////////////////////////////////////////////
 

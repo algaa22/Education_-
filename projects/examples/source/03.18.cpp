@@ -47,7 +47,7 @@ class Client_v2 : public Entity_v2
 {
 public :
 
-	Client_v1 * make_entity_v1() const override
+	Client_v1 * make_entity_v1() const override //допустимое расхождение сигнатур, тк тип производный
 	{
 		std::print("Client_v2::make_entity_v1\n");
 

@@ -22,7 +22,11 @@
 //
 // content : Standards, Warnings and Optimizations
 //
-// content : Options -std, -Wall, -Wextra, -Wpedantic, -O0 and -o
+// content : Flag -std, -Wall, -Wextra, -Wpedantic, -O0 and -o
+
+
+
+// content: g++ -std=c++23 -Wall -Wextra -Wpedantic -O0 01.02.cpp -o 01.02
 
 /////////////////////////////////////////////////////////////////
 

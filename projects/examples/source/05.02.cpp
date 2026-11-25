@@ -7,8 +7,8 @@
 // content : Pattern Factory
 
 /////////////////////////////////////////////
-
-class Entity
+// паттерн фабрика
+class Entity //общий базовый класс
 {
 public :
 
@@ -17,13 +17,13 @@ public :
 
 /////////////////////////////////////////////
 
-class Client : public Entity {};
+class Client : public Entity {}; // конкретные продукты
 
 class Server : public Entity {};
 
 /////////////////////////////////////////////
 
-class Factory
+class Factory // абстрактная фабрика с одним чисто виртуальным методом
 {
 public :
 
@@ -36,7 +36,7 @@ public :
 
 /////////////////////////////////////////////
 
-class Factory_v1 : public Factory
+class Factory_v1 : public Factory // конкретные фабрики
 {
 public :
 

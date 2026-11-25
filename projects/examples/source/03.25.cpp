@@ -18,7 +18,7 @@ int main()
 
 //  ----------------------------------------------
 
-//	[[maybe_unused]] int       &  y1 = x; // error
+//	[[maybe_unused]] int       &  y1 = x; // error неконстнатная lvalue ссылка не может ссылаться на временный объект
 
 	[[maybe_unused]] int const &  y2 = x;
 

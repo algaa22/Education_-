@@ -18,8 +18,8 @@
 #include <utility>
 
 ///////////////////////////////////////////////////////////////////////////////
-
-class Client
+// паттерн фасад
+class Client // подсистемы
 {
 public :
 
@@ -49,14 +49,14 @@ public :
 
 ///////////////////////////////////////////////////////////////////////////////
 
-template < typename ... Bs > class Facade : public Bs ...
+template < typename ... Bs > class Facade : public Bs ... // фасад
 {
 public :
 
     template
     <
         typename ... Ts
-    >
+    > // конструктор
     Facade(int x, Ts && ... xs) : Bs(std::forward < Ts > (xs))..., m_x(x) {}
 
 //  ------------------------------------------------------------------------

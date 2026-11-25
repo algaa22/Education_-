@@ -19,7 +19,7 @@
 // content : Structured Bindings
 
 ////////////////////////////////////////////////////////////////////////////
-
+// работа с кортежем
 #include <cassert>
 #include <cmath>
 #include <string>

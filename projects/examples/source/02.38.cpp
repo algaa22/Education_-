@@ -6,15 +6,15 @@
 
 // content : Function Overloading
 //
-// content : Name Mangling
-
+// content : Name Mangling - монглирование имен
+// перегрузка имен - функции с 1 и тем же именем, поэтому в C++ кодируются имена типа _Z4testiii
 /////////////////////////////////////////////////////////////
 
 #include <print>
 
 /////////////////////////////////////////////////////////////
 
-void test(int              ) { std::print("test (1)\n"); }
+void test(int              ) { std::print("test (1)\n"); } // не юзаем аргумент поэтому можно так
 
 void test(int, int         ) { std::print("test (2)\n"); }
 
@@ -26,7 +26,7 @@ int main()
 {
     test(1      ); // support : https://compiler-explorer.com
 
-//  test(1, 2   ); // error
+//  test(1, 2   ); // error - не может выбрать, тк в 3 функции есть аргумент по умолчанию
 
     test(1, 2, 3); // support : https://compiler-explorer.com
 }

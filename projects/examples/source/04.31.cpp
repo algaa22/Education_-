@@ -12,11 +12,11 @@
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-template < typename T > struct remove_reference          { using type = T; };
+template < typename T > struct remove_reference          { using type = T; }; // не ссылка - вернуть как есть
 
-template < typename T > struct remove_reference < T &  > { using type = T; };
+template < typename T > struct remove_reference < T &  > { using type = T; }; // lvalue-ссылка
 
-template < typename T > struct remove_reference < T && > { using type = T; };
+template < typename T > struct remove_reference < T && > { using type = T; }; // rvalue - ссылка
 
 ///////////////////////////////////////////////////////////////////////////////////////////
 

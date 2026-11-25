@@ -19,7 +19,7 @@
 void show(auto x, auto ... xs) // support : https://cppinsights.io
 {
 	std::print("show : x = {} sizeof...(xs) = {}\n", x, sizeof...(xs));
-
+	// if constexpr вычисляет условие при компиляции, и если оно ложно, ветка отбрасывается
 	if constexpr (sizeof...(xs) > 0)
 	{
 		show(xs...);
@@ -30,6 +30,7 @@ void show(auto x, auto ... xs) // support : https://cppinsights.io
 
 constexpr auto test(int x, int y)
 {
+	// выбирает ветку в зависимости от того, идёт ли вычисление при компиляции
 	if consteval
 	{
 		return std::max(x, y);

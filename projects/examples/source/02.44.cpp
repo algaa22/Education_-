@@ -13,14 +13,19 @@
 // content : Time Complexity O(N*log(N))
 //
 // content : Hybrid Sort Algorithm
+// timsort - при merge sort когда кусочки уже маленькие сортируем вставками
+// это метод сортировки .sort
 //
 // content : Amortized Time Complexity
 //
 // content : Spatial and Temporal Locality
+// пространствнная локальность - загрузка не одного элемента а еще тех что рядом
+// временная локальность - если обратились к адресу, вероятно скоро опять к нему обратимся
+// cache ping-pong одна и та же строка кэша прыгаем между кэшами разных ядер
 //
 // content : Function std::midpoint
 //
-// content : Function std::inplace_merge
+// content : Function std::inplace_merge - не выделяет доп вектор для слияния половинок, а использует предоставленный
 
 ////////////////////////////////////////////////////////////////////////////////////
 
@@ -38,7 +43,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////////
 
-void order(std::vector < int > & vector, std::size_t left, std::size_t right)
+void order(std::vector < int > & vector, std::size_t left, std::size_t right) //вставками
 {
 	for (auto i = left + 1; i < right; ++i)
 	{
@@ -58,7 +63,7 @@ void merge(std::vector < int > & vector_1, std::size_t left, std::size_t right)
 {
 	auto middle = std::midpoint(left, right), size = right - left;
 
-	std::vector < int > vector_2(size, 0);
+	std::vector < int > vector_2(size, 0); //лишняя память
 
 	for (auto i = left, j = middle, k = 0uz; k < size; ++k)
 	{
@@ -82,9 +87,10 @@ void merge(std::vector < int > & vector_1, std::size_t left, std::size_t right)
 
 void split(std::vector < int > & vector, std::size_t left, std::size_t right)
 {
-	if (right - left > 16)
+	if (right - left > 16) //точно попадут в 1 строку кэша (64 байта - 1 строка кэша)
 	{
 		auto middle = std::midpoint(left, right);
+		//left+right - может переполнить int
 
 		split(vector, left,   middle);
 
@@ -97,6 +103,7 @@ void split(std::vector < int > & vector, std::size_t left, std::size_t right)
 		order(vector, left,   right );
 	}
 }
+//компаратор - функциональный объект который говорит алгоритму как сравнивать 2 элемента между собой
 
 ////////////////////////////////////////////////////////////////////////////////////
 

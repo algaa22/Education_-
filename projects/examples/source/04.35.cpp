@@ -9,7 +9,7 @@
 // content : Implicit and Explicit Type Conversions
 
 //////////////////////////////////////////////////////////////////////////////
-
+// трейт «можно ли неявно преобразовать D в B»
 #include <type_traits>
 #include <utility>
 
@@ -20,6 +20,7 @@ template < typename D, typename B > class is_convertible
 private :
 
     template < typename T > static int test_v1(T);
+	// функция приемник
 
 //  --------------------------------------------------------------------------
 

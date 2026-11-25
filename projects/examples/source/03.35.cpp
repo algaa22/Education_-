@@ -25,7 +25,8 @@ public :
     {
         if (m_x == 0 || other.m_x == 0)
         {
-            return std::partial_ordering::unordered;
+            return std::partial_ordering::unordered; // появляется несравнимость
+            //nan - пример для unordered
         }
 
         if (m_x < other.m_x) { return std::partial_ordering::less;    }

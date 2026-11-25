@@ -22,7 +22,7 @@
 //
 // content : Private Module Fragments
 //
-// content : Options -fmodules-ts and -xc++-system-header
+// content : Flag -fmodules-ts and -xc++-system-header
 
 ///////////////////////////////////////////////////////////////////
 

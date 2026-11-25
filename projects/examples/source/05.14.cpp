@@ -12,8 +12,8 @@
 #include <vector>
 
 ////////////////////////////////////////////////////////////////
-
-template < typename D > class Entity
+// CRTP - странно повторяющийся шаблон - прием статического полиморфизма
+template < typename D > class Entity // базовый класс шаблон
 {
 public :
 
@@ -31,8 +31,8 @@ protected :
 };
 
 ////////////////////////////////////////////////////////////////
-
-class Client : public Entity < Client >
+// наследники
+class Client : public Entity < Client > // базовый класс знает точный тип наследника
 {
 public :
 
@@ -47,7 +47,7 @@ public :
 class Server : public Entity < Server > {};
 
 ////////////////////////////////////////////////////////////////
-
+// для любого наследника
 template < typename D > void test(Entity < D > const & entity)
 {
 	entity.test();

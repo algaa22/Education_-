@@ -37,11 +37,11 @@ public :
 
 //  --------------------------------------------------------------------------------
 
-    auto & operator[](std::size_t index)
+    auto & operator[](std::size_t index) // в неконстантной вызываем константную
     {
         std::print("Vector::operator[] (2)\n");
 
-        return const_cast < int & > (static_cast < Vector const & > (*this)[index]);
+        return const_cast < int & > (static_cast < Vector const & > (*this)[index]); // снятие или добавление const
     }
 
 private :

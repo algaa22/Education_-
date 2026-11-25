@@ -46,14 +46,14 @@ public :
 
 //  -------------------------------------------------------------------
 
-	Entity_v1(Entity_v1 const & other) : m_string(other.m_string)
+	Entity_v1(Entity_v1 const & other) : m_string(other.m_string) //копирующий конструктор
 	{
 		std::print("Entity_v1::Entity_v1 (3)\n");
 	}
 
 //  -------------------------------------------------------------------
 
-	Entity_v1(Entity_v1 && other) : m_string(std::move(other.m_string))
+	Entity_v1(Entity_v1 && other) : m_string(std::move(other.m_string)) //перемещающий
 	{
 		std::print("Entity_v1::Entity_v1 (4)\n");
 	}
@@ -68,7 +68,9 @@ private :
 class Entity_v2
 {
 public :
-
+	// std::forward сам решит, копировать строку или перемещать
+	// шаблон подходит для аргумента любого типа
+	//&& rvalue ссылка
     template < typename S > Entity_v2(S && string) : m_string(std::forward < S > (string))
 	{
 		std::print("Entity_v2::Entity_v2 (1)\n");
@@ -182,7 +184,7 @@ int main()
 {
 	test < Entity_v1 > ();
 
-//	test < Entity_v2 > (); // error
+//	test < Entity_v2 > (); // error - шаблон перехватывает копирование
 
 	test < Entity_v3 > ();
 

@@ -35,7 +35,7 @@ int main()
 
 			if (x == 0)
 			{
-				goto label; // support : https://compiler-explorer.com
+				goto label; // support : https://compiler-explorer.com //переход к метке label
 			}
 		}
 	}

@@ -14,7 +14,7 @@
 //
 // content : Assembly Language Representations
 //
-// content : Options -S and -masm
+// content : Flag -S and -masm
 //
 // content : Service Compiler Explorer
 
@@ -30,7 +30,7 @@ int main()
 
 //  ------------------------------------------------------------------
 
-	assert((x +  y) == +3); // support : https://compiler-explorer.com
+	assert((x +  y) == +3); // support : https://compiler-explorer.com //переводит код по блокам в ассемблерный наглядно
 
 	assert((x -  y) == -1); // support : https://compiler-explorer.com
 
@@ -75,6 +75,9 @@ int main()
 	assert((x == y) ==  0);
 
 	assert((x != y) ==  1);
+
+	//g++ -S -std=c++23 -Wall -Wextra -Wpedantic -O0 -masm=intel ../source/02.12.cpp -o 02.12.asm
+
 }
 
 //////////////////////////////////////////////////////////////////////
