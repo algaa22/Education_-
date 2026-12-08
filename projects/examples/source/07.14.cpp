@@ -6,7 +6,7 @@
 
 // content : Debugging
 //
-// content : Flag -g and -ggdb
+// content : Flag -ggdb
 //
 // content : GNU DeBugger (GDB)
 //
