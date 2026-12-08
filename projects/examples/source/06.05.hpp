@@ -45,35 +45,35 @@
 #include <print>
 
 ///////////////////////////////////////////
-
+// объявления
 void test_v1();
 
 void test_v2();
 
 ///////////////////////////////////////////
 
-// void test_v3() // error
+// void test_v3() // error // нарушение ODR - может быть multiple definition of 'test_v3()'
 // {
 //     std::print("test_v3\n");
 // }
 
 ///////////////////////////////////////////
 
-[[maybe_unused]] static void test_v4()
+[[maybe_unused]] static void test_v4() // линковщику не будет видно
 {
     std::print("test_v4\n");
 }
 
 ///////////////////////////////////////////
 
-inline void test_v5()
+inline void test_v5() // может быть несколько определений, линковщик оставит 1 по итогу
 {
     std::print("test_v5\n");
 }
 
 ///////////////////////////////////////////
 
-template < typename T > void test_v6()
+template < typename T > void test_v6() // шаблоны тоже можно определять в нескольких единицах трансляции
 {
     std::print("test_v6\n");
 }

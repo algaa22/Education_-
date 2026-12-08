@@ -14,7 +14,7 @@
 
 struct Expected
 {
-    union
+    union //анонимный юнион
     {
         int x, y = 0;
     };

@@ -29,7 +29,7 @@ auto g_has_error = false;
 
 ////////////////////////////////////////////////////////
 
-auto test(bool & has_error)
+auto test(bool & has_error) //способ передачи аргумента по ссылке
 {
     return g_has_error = has_error = true;
 }

@@ -14,6 +14,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+#EXTENSIONS OFF означает -std=c++23, а не -std=gnu++23, то есть без GNU-расширений
+
 ################################################################################################
 
 add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Wall;-Wextra;-Wpedantic>")
@@ -445,7 +447,8 @@ foreach(entry IN LISTS debug)
 
     add_executable         (${entry} source/${entry}.cpp)
 
-    target_compile_options (${entry} PRIVATE -O0)
+    target_compile_options (${entry} PRIVATE -O0) #без оптимизаций
+    # private - нельзя пользоватья унаследованным таргетам
 
     target_link_libraries  (${entry} PRIVATE Boost::headers TBB::tbb)
 
@@ -456,6 +459,7 @@ endforeach()
 add_executable             (02.41 source/02.41.cpp)
 
 target_compile_options     (02.41 PRIVATE -O0 -m32)
+# собрать под 32битную функцию
 
 target_link_options        (02.41 PRIVATE -m32)
 
@@ -469,11 +473,11 @@ target_compile_options     (06.11 PRIVATE -O0)
 
 add_executable             (06.17 source/06.17.cpp)
 
-target_include_directories (06.17 PRIVATE ${CMAKE_SOURCE_DIR}/../library_v1/source/)
+target_include_directories (06.17 PRIVATE ${CMAKE_SOURCE_DIR}/../library_v1/source/) # хедер статической библиотеки 06_18.hpp
 
 target_compile_options     (06.17 PRIVATE -O0)
 
-target_link_libraries      (06.17 PRIVATE ${CMAKE_SOURCE_DIR}/../../libraries/libstatic.a)
+target_link_libraries      (06.17 PRIVATE ${CMAKE_SOURCE_DIR}/../../libraries/libstatic.a) # прилинковываем к библиотеке
 
 target_link_libraries      (06.17 PRIVATE Boost::headers Boost::filesystem)
 

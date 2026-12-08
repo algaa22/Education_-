@@ -37,7 +37,8 @@ namespace library
 
 //  --------------------------------------------------------
 
-    extern "C" [[gnu::visibility("default")]] void test_v2()
+    extern "C" [[gnu::visibility("default")]] void test_v2() //тк монглирование
+    // default - видимость при экспорте
     {
         std::print("library::test_v2\n");
     }

@@ -29,7 +29,7 @@ class Visitor
 {
 public :
 
-    static void operator()(int x)
+    static void operator()(int x) // объект с перегрузками
     {
         std::print("Visitor::operator() : x = {}\n", x);
     }
@@ -84,6 +84,7 @@ auto test(int x) -> std::variant < int, std::string >
 int main()
 {
     std::variant < int, double, std::string > variant_1 = 1;
+    // юнион основанный на вариатианых шаблонах
 
 //  ----------------------------------------------------------------
 
@@ -91,11 +92,11 @@ int main()
 
 //  ----------------------------------------------------------------
 
-    assert(std::holds_alternative < int > (variant_1));
+    assert(std::holds_alternative < int > (variant_1)); // проверка типа
 
 //  ----------------------------------------------------------------
 
-    assert(std::get < int > (variant_1) == 1);
+    assert(std::get < int > (variant_1) == 1); // извлечение значения: если не тот тип, то исключение
 
 //  ----------------------------------------------------------------
 
@@ -108,6 +109,7 @@ int main()
 //  ----------------------------------------------------------------
 
     std::variant < std::monostate, Entity, int > variant_3;
+    //std::monostate - пустой тип-заглушка, чтобы variant можно было создать без значения
 
 //  ----------------------------------------------------------------
 
